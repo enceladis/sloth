@@ -26,7 +26,7 @@
   xdg.ConfigFile."niri/config.kdl".source = ./configs/config.kdl;
   
   #local device config. Seeds once, then is mutable and will not affect repo
-  home.activation.seedNiriLocalConfig = lib.hm.dag.entryAfter [ "writeBoundary"
+  home.activation.seedNiriLocalConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ ! -e $HOME/.config/niri/local.kdl" ]; then
       mkdir -p "$HOME/.config/niri"
       install -m 644 ${./configs/local.kdl} "$HOME/.config/niri/local.kdl"
