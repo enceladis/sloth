@@ -11,9 +11,13 @@
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    helium = {
+      url = "github:schembriaiden/helium-browser-nix-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, niri, ... }:
+  outputs = { self, nixpkgs, home-manager, niri, ... }@inputs:
     let
       system = "x86_64-linux";
       mkHost = hostPath: userName: nixpkgs.lib.nixosSystem {
@@ -24,6 +28,7 @@
           ./packages.nix
           niri.nixosModules.niri
           home-manager.nixosModules.home-manager
+          { nixpkgs.overlays = [ inputs.helium.overlays.default ]; }
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;

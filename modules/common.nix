@@ -43,6 +43,7 @@ in
   hardware.cpu.amd.updateMicrocode = true;
 
   # Enable Niri & login manager
+  programs.niri.package = pkgs.niri;
   programs.niri.enable = true;
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
