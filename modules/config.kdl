@@ -236,14 +236,6 @@ binds {
     Ctrl+Print { spawn "killall" "-s" "SIGINT" "wf-recorder"; }
     Mod+E { spawn "nautilus"; }
 }
-output "DP-1" {
-	mode "1920x1080@319.998"
-	scale 1
-}
-output "DP-3" {
-	mode "1920x1080@180.061"
-	scale 1
-}
 layer-rule {
 	match namespace="^swaybg$"
 	place-within-backdrop true
@@ -287,4 +279,5 @@ blur {
 	offset 3
 }
 spawn-at-startup "waybar"
-spawn-at-startup "swaybg" "-i" "/home/enceladis/nix-config/assets/wallpaper.jpg" "-m" "fill"
+spawn-at-startup "swaybg" "-i" "~/nix-config/assets/wallpaper.jpg" "-m" "fill"
+include optional=true "local.kdl"
