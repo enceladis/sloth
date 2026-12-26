@@ -19,25 +19,17 @@
     };
   };
 
-  #stop niri-flake's generator
+  # Disable niri-flake's built-in generator
   programs.niri.config = null;
 
-  #shared base niri config
-  xdg.ConfigFile."niri/config.kdl".source = ./configs/config.kdl;
-  
-  #local device config. Seeds once, then is mutable and will not affect repo
+  # Shared base config: synced automatically from the repo on every rebuild
+  xdg.configFile."niri/config.kdl".source = ./config.kdl;
+
+  # Local device config: seeded once, then independantly mutable
   home.activation.seedNiriLocalConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if [ ! -e $HOME/.config/niri/local.kdl" ]; then
+    if [ ! -e "$HOME/.config/niri/local.kdl" ]; then
       mkdir -p "$HOME/.config/niri"
       install -m 644 ${./configs/local.kdl} "$HOME/.config/niri/local.kdl"
-    fi
-  '';
- }
-
-  home.activation.seedNiriConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if [ ! -e "$HOME/.config/niri/config.kdl" ]; then
-      mkdir -p "$HOME/.config/niri"
-      install -m 644 ${./config.kdl} "$HOME/.config/niri/config.kdl"
     fi
   '';
 }
