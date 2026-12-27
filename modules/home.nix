@@ -25,6 +25,22 @@
   # Shared base config: synced automatically from the repo on every rebuild
   xdg.configFile."niri/config.kdl".source = ./config.kdl;
 
+  #wallpaper
+  xdg.configFile."niri/wallpaper.jpg".source = ../assets/wallpaper.jpg;
+
+  #waybar
+  xdg.configFile."waybar/config.jsonc".source = ./waybar/config.jsonc;
+  xdg.configFile."waybar/style.css".source = ./waybar/style.css;
+
+  #cursor
+  home.pointerCursor = {
+    gtk.enable = true;
+    x11.enable = true;
+    package = pkgs.vanilla-dmz;
+    name = "Vanilla-DMZ";
+    size = 24;
+  };
+
   # Local device config: seeded once, then independantly mutable
   home.activation.seedNiriLocalConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ ! -e "$HOME/.config/niri/local.kdl" ]; then

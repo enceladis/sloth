@@ -1,8 +1,19 @@
 //device-specific niri overrides
 //Run `niri msg outputs` to find monitor names and modes.
 
-//Example:
+//My desktop uses this setup:
 //output "DP-1" {
-//    mode "2560x1440@144.000"
-//    scale 1.0
+//    mode "1920x1080@319.998"
+//    scale 1
+//    position x=0 y=0
+//}
+//output "DP-3" {
+//    mode "1920x1080@180.061"
+//    scale 1
+//    position x=4480 y=0
+//}
+//output "HDMI-A-1" {
+//    mode "2560x1440@320.001"
+//    scale 1
+//    position x=1920 y=0
 //}

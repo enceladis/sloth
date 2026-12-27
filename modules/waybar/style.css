@@ -1,0 +1,135 @@
+* {
+    font-family: "Space Grotesk", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    min-height: 0;
+    border-radius: 14px;
+}
+
+window#waybar {
+    background: transparent;
+
+    color: #000000;
+}
+
+window#waybar > box {
+    background:
+        linear-gradient(rgba(48, 52, 61, 0.85), rgba(48, 52, 61, 0.85)) padding-box,
+        linear-gradient(90deg, #7dcfff, #88c0d0, #38bdf8) border-box;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 10px rgba(48, 52, 61, 0.45);
+}
+
+#clock {
+    font-family: "Space Grotesk";
+    font-size: 13px;
+    color: #A9DCE1;
+    padding: 0 12px;
+}
+
+#workspaces button {
+    padding: 0 7px;
+    margin: 4px 2px;
+    background: transparent;
+    color: #7d877e;
+    border: 1px solid transparent;
+}
+
+#workspaces button:hover {
+    background: linear-gradient(
+        135deg,
+        rgba(245, 160, 155, 0.25),
+        rgba(129, 155, 173, 0.25),
+        rgba(169, 220, 225, 0.25)
+    );
+    color: #F8F2DF;
+}
+
+#workspaces button.active {
+    background: linear-gradient(135deg, #F5A09B, #819BAD);
+    color: #30343D;
+    border: 1px solid #A9DCE1;
+}
+
+#pulseaudio {
+    padding: 0 8px;
+    color: #e4e6dc;
+}
+
+#pulseaudio.muted {
+    color: #c97b6b;
+}
+
+#custom-power {
+    padding: 0 12px 0 8px;
+    color: #dfa896;
+}
+
+#custom-power:hover {
+    background: linear-gradient(135deg, #dfa896, #8fb07d);
+    color: #1f2421;
+}
+
+tooltip {
+    background: rgba(48, 52, 61, 0.95);
+    color: #A9DCE1;
+    border: 1px solid #7dcfff;
+    border-radius: 12px;
+}
+
+tooltip label {
+    color: #A9DCE1;
+    padding: 4px 8px;
+}
+
+#custom-stats-trigger {
+    color: #A9DCE1;
+    padding: 0 10px;
+}
+
+#custom-stats-trigger:hover {
+    color: #F5A09B;
+}
+
+/* Make the drawer wrapper completely invisible */
+.drawer-child,
+#hardware {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Single clean box for each stat */
+#cpu,
+#memory,
+#temperature {
+    min-width: 58px;
+    padding: 0px 6px;
+    margin: 4px 4px;
+    color: #A9DCE1;
+    background-color: rgba(48, 52, 61, 0.9);
+    border: 1px solid rgba(169, 220, 225, 0.45);
+    border-radius: 10px;
+}
+
+#temperature.critical {
+    color: #F5A09B;
+    border-color: #F5A09B;
+}
+
+#custom-cava {
+    color: #7dcfff;
+    background-color: rgba(48, 52, 61, 0.9);
+    border: 1px solid rgba(169, 220, 225, 0.45);
+    border-radius: 10px;
+    padding: 0 10px;
+    margin: 4px 6px;
+    letter-spacing: 1px;
+}
+
+#cava:hover {
+    color: #F5A09B;
+    border-color: #F5A09B;
+}

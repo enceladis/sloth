@@ -222,7 +222,7 @@ binds {
     Mod+V       { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
 
-    Mod+W { spawn "helium-browser"; }
+    Mod+W { spawn "helium"; }
 
     Print { screenshot; }
     Alt+Print { screenshot-window; }
@@ -234,7 +234,6 @@ binds {
 
     Shift+Print { spawn-sh "wf-recorder -g \"$(slurp)\" -f ~/Videos/recording-$(date +'%Y-%m-%d_%H-%M-%S').mp4"; }
     Ctrl+Print { spawn "killall" "-s" "SIGINT" "wf-recorder"; }
-    Mod+E { spawn "nautilus"; }
 }
 layer-rule {
 	match namespace="^swaybg$"
@@ -279,5 +278,5 @@ blur {
 	offset 3
 }
 spawn-at-startup "waybar"
-spawn-at-startup "swaybg" "-i" "~/nix-config/assets/wallpaper.jpg" "-m" "fill"
+spawn-at-startup "swaybg" "-i" "$HOME/.config/niri/mountain.jpg" "-m" "fill"
 include optional=true "local.kdl"

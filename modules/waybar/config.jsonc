@@ -1,0 +1,97 @@
+{
+	"layer": "top",
+	"position": "top",
+	"height": 32,
+	"width": 600,
+	"spacing": 4,
+	"margin-top": 12,
+	"margin-left": 0,
+	"margin-right": 0,
+	"modules-left": [
+		"clock"
+	],
+	"modules-center": [
+		"niri/workspaces",
+		"custom/cava"
+	],
+	"modules-right": [
+		"group/hardware",
+		"pulseaudio",
+		"custom/power"
+	],
+
+	"group/hardware": {
+		"orientation": "inherit",
+		"drawer": {
+			"transition-duration": 350,
+			"children-class": "drawer-child",
+			"transition-left-to-right": false
+		},
+		"modules": [
+			"custom/stats-trigger",
+			"cpu",
+			"memory",
+			"temperature"
+		]
+	},
+	"custom/stats-trigger": {
+		"format": "",
+		"tooltip": false
+	},
+	"cpu": {
+		"format": "   {usage}%",
+		"interval": 2,
+		"on-click": "foot --class btop-float -e btop"
+	},
+	"memory": {
+		"format": "   {percentage}%",
+		"interval": 2,
+		"on-click": "foot --class btop-float -e btop"
+	},
+	"temperature": {
+    		"format": " {temperatureC}°C"
+	},
+	"clock": {
+    "format": "  {:%b %d %H:%M}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+        "mode": "month",
+        "on-scroll": 1,
+        "format": {
+            "months": "<span color='#A9DCE1'><b>{}</b></span>",
+            "days": "<span color='#e6eff7'>{}</span>",
+            "weekdays": "<span color='#7dcfff'><b>{}</b></span>",
+            "today": "<span color='#F5A09B'><b><u>{}</u></b></span>"
+        }
+    }
+	},
+	"niri/workspaces": {
+		"format": "❅"
+	},
+	"pulseaudio": {
+    "format": "{icon}   {volume}%",
+    "format-muted": "  Muted",
+    "format-icons": {
+        "headphone": "",
+        "hands-free": "",
+        "headset": "",
+        "default": ["", "", ""]
+    },
+    "scroll-step": 3,
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-click-right": "pavucontrol",
+    "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +1%",
+    "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -1%",
+    "tooltip": false
+	},
+	"custom/power": {
+		"format": "⏻",
+		"tooltip": false,
+		"on-click": "/home/enceladis/.config/waybar/power-menu.sh"
+	},
+	"custom/cava": {
+    		"exec": "bash -c 'cava -p <(printf \"[general]\\nbars=16\\nframerate=30\\nsleep_timer=2\\n[input]\\nmethod=pulse\\nsource=auto\\n[output]\\nmethod=raw\\nraw_target=/dev/stdout\\ndata_format=ascii\\nascii_max_range=7\\n\") | while IFS= read -r line; do clean=${line//;/}; if [[ \"$clean\" =~ ^0+$ ]]; then echo \"\"; else echo \"$clean\" | sed \"s/0/▁/g;s/1/▂/g;s/2/▃/g;s/3/▄/g;s/4/▅/g;s/5/▆/g;s/6/▇/g;s/7/█/g\"; fi; done'",
+    		"format": "{}",
+		"tooltip": false
+	}
+}
