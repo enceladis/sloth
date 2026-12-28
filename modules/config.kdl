@@ -1,48 +1,8 @@
 //https://niri-wm.github.io/niri/Configuration:-Input
 input {
     keyboard {
-        xkb {
-            // layout "us,ru"
-            // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
-            // localectl set-x11-keymap.
-        }
         numlock
     }
-
-    touchpad {
-        // off
-        tap
-        // dwt
-        // dwtp
-        // drag false
-        // drag-lock
-        natural-scroll
-        // accel-speed 0.2
-        // accel-profile "flat"
-        // scroll-method "two-finger"
-        // disabled-on-external-mouse
-    }
-
-    mouse {
-        // off
-        // natural-scroll
-        // accel-speed 0.2
-        // accel-profile "flat"
-        // scroll-method "no-scroll"
-    }
-
-    trackpoint {
-        // off
-        // natural-scroll
-        // accel-speed 0.2
-        // accel-profile "flat"
-        // scroll-method "on-button-down"
-        // scroll-button 273
-        // scroll-button-lock
-        // middle-emulation
-    }
-    // warp-mouse-to-focus
-    // focus-follows-mouse max-scroll-amount="0%"
 }
 layout {
     gaps 16
@@ -56,23 +16,16 @@ layout {
     default-column-width { proportion 0.5; }
     focus-ring {
         off
-        width 2
-        active-color "#ff1e27"
-        inactive-color "#2b0408"
     }
     border {
-        width 2
-        active-color "#7dcfff"
-	inactive-color "#3b4252"
+        off
     }
     shadow {
         on
         softness 30
         spread 10
         offset x=0 y=5
-        draw-behind-window false
-        color "#12161488"
-        inactive-color "#12161444"
+        draw-behind-window true
     }
     always-center-single-column
 }
@@ -84,10 +37,6 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 animations {
     // off
     // slowdown 3.0
-}
-window-rule {
-    match app-id=r#"^org\.wezfurlong\.wezterm$"#
-    default-column-width {}
 }
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
@@ -278,5 +227,6 @@ blur {
 	offset 3
 }
 spawn-at-startup "waybar"
-spawn-at-startup "swaybg" "-i" "$HOME/.config/niri/mountain.jpg" "-m" "fill"
+spawn-at-startup "sh" "-c" "swaybg -m fill -i $HOME/.config/niri/mountain.jpg"
 include optional=true "local.kdl"
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri"

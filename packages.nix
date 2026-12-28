@@ -10,6 +10,7 @@
     spotify
     zed-editor
     git
+    xfce.thunar    
     # LAUNCHER_INSERT
   ];
 }

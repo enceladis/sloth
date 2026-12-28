@@ -47,6 +47,7 @@ in
   programs.niri.enable = true;
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
+  programs.dconf.enable = true;
 
   # Audio & Networking
   services.pipewire = {
@@ -58,4 +59,31 @@ in
 
   # Include our custom launcher script globally
   environment.systemPackages = [ nix-install-menu ];
+
+  # auto theme bc im lazy
+  stylix = {
+    enable = true;
+    image = ../assets/mountain.jpg;
+    polarity = "dark";
+    iconTheme = {
+      enable = true;
+      package = pkgs.papirus-icon-theme;
+      dark = "Papirus-Dark";
+      light = "Papirus-Light";
+    };
+  };
+
+  xdg.portal = {
+    enable = true;
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+    ];
+    config = {
+      commom.default = [ "gtk" ];
+      niri = {
+        default = [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      };
+    };
+  };
 }

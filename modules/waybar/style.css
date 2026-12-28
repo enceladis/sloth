@@ -8,22 +8,21 @@
 
 window#waybar {
     background: transparent;
-
-    color: #000000;
+    color: @base00;
 }
 
 window#waybar > box {
     background:
-        linear-gradient(rgba(48, 52, 61, 0.85), rgba(48, 52, 61, 0.85)) padding-box,
-        linear-gradient(90deg, #7dcfff, #88c0d0, #38bdf8) border-box;
+        linear-gradient(alpha(@base00, 0.85), alpha(@base00, 0.85)) padding-box,
+        linear-gradient(90deg, @base0D, @base0C, @base0E) border-box;
     border: 2px solid transparent;
-    box-shadow: 0 2px 10px rgba(48, 52, 61, 0.45);
+    box-shadow: 0 2px 10px alpha(@base00, 0.45);
 }
 
 #clock {
     font-family: "Space Grotesk";
     font-size: 13px;
-    color: #A9DCE1;
+    color: @base0C;
     padding: 0 12px;
 }
 
@@ -31,64 +30,64 @@ window#waybar > box {
     padding: 0 7px;
     margin: 4px 2px;
     background: transparent;
-    color: #7d877e;
+    color: @base03;
     border: 1px solid transparent;
 }
 
 #workspaces button:hover {
     background: linear-gradient(
         135deg,
-        rgba(245, 160, 155, 0.25),
-        rgba(129, 155, 173, 0.25),
-        rgba(169, 220, 225, 0.25)
+        alpha(@base08, 0.25),
+        alpha(@base0D, 0.25),
+        alpha(@base0C, 0.25)
     );
-    color: #F8F2DF;
+    color: @base07;
 }
 
 #workspaces button.active {
-    background: linear-gradient(135deg, #F5A09B, #819BAD);
-    color: #30343D;
-    border: 1px solid #A9DCE1;
+    background: linear-gradient(135deg, @base08, @base0D);
+    color: @base00;
+    border: 1px solid @base0C;
 }
 
 #pulseaudio {
     padding: 0 8px;
-    color: #e4e6dc;
+    color: @base05;
 }
 
 #pulseaudio.muted {
-    color: #c97b6b;
+    color: @base08;
 }
 
 #custom-power {
     padding: 0 12px 0 8px;
-    color: #dfa896;
+    color: @base09;
 }
 
 #custom-power:hover {
-    background: linear-gradient(135deg, #dfa896, #8fb07d);
-    color: #1f2421;
+    background: linear-gradient(135deg, @base09, @base0B);
+    color: @base00;
 }
 
 tooltip {
-    background: rgba(48, 52, 61, 0.95);
-    color: #A9DCE1;
-    border: 1px solid #7dcfff;
+    background: alpha(@base00, 0.95);
+    color: @base0C;
+    border: 1px solid @base0D;
     border-radius: 12px;
 }
 
 tooltip label {
-    color: #A9DCE1;
+    color: @base0C;
     padding: 4px 8px;
 }
 
 #custom-stats-trigger {
-    color: #A9DCE1;
+    color: @base0C;
     padding: 0 10px;
 }
 
 #custom-stats-trigger:hover {
-    color: #F5A09B;
+    color: @base08;
 }
 
 /* Make the drawer wrapper completely invisible */
@@ -108,21 +107,21 @@ tooltip label {
     min-width: 58px;
     padding: 0px 6px;
     margin: 4px 4px;
-    color: #A9DCE1;
-    background-color: rgba(48, 52, 61, 0.9);
-    border: 1px solid rgba(169, 220, 225, 0.45);
+    color: @base0C;
+    background-color: alpha(@base01, 0.9);
+    border: 1px solid alpha(@base0C, 0.45);
     border-radius: 10px;
 }
 
 #temperature.critical {
-    color: #F5A09B;
-    border-color: #F5A09B;
+    color: @base08;
+    border-color: @base08;
 }
 
 #custom-cava {
-    color: #7dcfff;
-    background-color: rgba(48, 52, 61, 0.9);
-    border: 1px solid rgba(169, 220, 225, 0.45);
+    color: @base0D;
+    background-color: alpha(@base01, 0.9);
+    border: 1px solid alpha(@base0C, 0.45);
     border-radius: 10px;
     padding: 0 10px;
     margin: 4px 6px;
@@ -130,6 +129,6 @@ tooltip label {
 }
 
 #cava:hover {
-    color: #F5A09B;
-    border-color: #F5A09B;
+    color: @base08;
+    border-color: @base08;
 }

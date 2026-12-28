@@ -11,26 +11,23 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  gtk = {
-    enable = true;
-    theme = {
-      name = "Adwaita-dark";
-      package = pkgs.gnome-themes-extra;
-    };
-  };
-
   # Disable niri-flake's built-in generator
   programs.niri.config = null;
+  stylix.targets.niri.enable = true;
+  # stylix.targets._.enable = true; allows stylix to write colors to file to create consistant themeing
 
   # Shared base config: synced automatically from the repo on every rebuild
   xdg.configFile."niri/config.kdl".source = ./config.kdl;
 
   #wallpaper
-  xdg.configFile."niri/wallpaper.jpg".source = ../assets/wallpaper.jpg;
+  xdg.configFile."niri/mountain.jpg".source = ../assets/mountain.jpg;
 
   #waybar
+  programs.waybar = {
+    enable = true;
+    style = builtins.readFile ./waybar/style.css;
+  };
   xdg.configFile."waybar/config.jsonc".source = ./waybar/config.jsonc;
-  xdg.configFile."waybar/style.css".source = ./waybar/style.css;
 
   #cursor
   home.pointerCursor = {
@@ -39,6 +36,19 @@
     package = pkgs.vanilla-dmz;
     name = "Vanilla-DMZ";
     size = 24;
+  };
+
+  stylix.targets.zed.enable = true;
+  programs.zed-editor = {
+    enable = true;
+    userSettings = {
+      use_system_path_prompt = true;
+      theme = "Base16 Stylix";
+    };
+  };
+
+  programs.foot = {
+    enable = true;
   };
 
   # Local device config: seeded once, then independantly mutable

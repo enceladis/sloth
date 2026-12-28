@@ -3,6 +3,10 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    stylix = {
+      url = "github:danth/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -17,12 +21,13 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, niri, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, niri, stylix, ... }@inputs:
     let
       system = "x86_64-linux";
       mkHost = hostPath: userName: nixpkgs.lib.nixosSystem {
         inherit system;
         modules = [
+          stylix.nixosModules.stylix
           hostPath
           ./modules/common.nix
           ./packages.nix
