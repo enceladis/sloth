@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, userName, ... }:
 
 let
   nix-install-menu = pkgs.writeShellScriptBin "nix-install-menu" ''
@@ -31,6 +31,13 @@ in
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nixpkgs.config.allowUnfree = true;
+
+  nix.settings = {
+    extra-substituters = [ "https://vicinae.cachix.org" ];
+    extra-trusted-public-keys = [
+      "vicinae.cachix.org-1:1kDrfienkGHPYbkpNj1mWTr7Fm1+zcenzgTizIcI3oc="
+    ];
+  };
 
   # Ryzen & NVIDIA shared setup
   hardware.graphics.enable = true;
@@ -72,6 +79,10 @@ in
       light = "Papirus-Light";
     };
   };
+
+  #zsh
+  programs.zsh.enable = true;
+  users.users.${userName}.shell = pkgs.zsh;
 
   xdg.portal = {
     enable = true;

@@ -5,7 +5,6 @@
 
   home.packages = with pkgs; [
     swaybg
-    fuzzel
     waybar
     libnotify
     nerd-fonts.jetbrains-mono
@@ -49,6 +48,63 @@
 
   programs.foot = {
     enable = true;
+  };
+
+  #zsh
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+    historySubstringSearch.enable = true;
+
+    shellAliases = {
+      ll = "ls -la";
+      rebuild = "sudo nixos-rebuild switch --flake \"$HOME/nix-config#$(hostname)\"";
+    };
+
+    history = {
+      size = 2000;
+      ignoreDups = true;
+      ignoreSpace = true;
+      path = "$HOME/.zsh_history";
+    };
+
+    initContent = ''
+      setopt AUTO_CD
+      zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+      pfetch
+    '';
+  };
+
+  programs.starship = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  #pfetch
+  home.sessionVariables = {
+    PF_INFO = "ascii title os host kernel uptime pkgs memory shell wm";
+    PF_col1 = "4";
+    PF_col2 = "7";
+    PF_col3 = "6";
+    PF_ASCII = "nixos";
+  };
+
+  #raycast (vicinae)
+  programs.vicinae = {
+    enable = true;
+    systemd = {
+      enable = true;
+      autoStart = true;
+      environment = {
+        USE_LAYER_SHELL = 1;
+      };
+    };
+    settings = {
+      close_on_focus_loss = true;
+      pop_to_root_on_close = true;
+    };
   };
 
   # Local device config: seeded once, then independantly mutable

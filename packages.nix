@@ -10,8 +10,10 @@
     spotify
     zed-editor
     git
-    xfce.thunar    
+    xfce.thunar
+    pfetch-rs
+    gh
+    prismlauncher
     # LAUNCHER_INSERT
   ];
 }
-

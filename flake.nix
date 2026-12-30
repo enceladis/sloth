@@ -19,13 +19,17 @@
       url = "github:schembriaiden/helium-browser-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    vicinae = {
+      url = "github:vicinaehq/vicinae";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, niri, stylix, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, niri, stylix, vicinae, ... }@inputs:
     let
       system = "x86_64-linux";
       mkHost = hostPath: userName: nixpkgs.lib.nixosSystem {
         inherit system;
+        specialArgs = { inherit inputs userName; };
         modules = [
           stylix.nixosModules.stylix
           hostPath
@@ -40,6 +44,7 @@
             home-manager.users.${userName} = import ./modules/home.nix;
             home-manager.extraSpecialArgs = { inherit userName; };
           }
+          { home-manager.sharedModules = [ inputs.vicinae.homeManagerModules.default ]; }
         ];
       };
     in {

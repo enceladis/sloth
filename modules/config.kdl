@@ -40,9 +40,9 @@ animations {
 }
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
-    Mod+T hotkey-overlay-title="Open a Terminal: foot" { spawn "foot"; }
-    Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
+    Mod+T { spawn "foot"; }
+    Mod+Space { spawn "vicinae" "toggle"; }
+    Super+Alt+L { spawn "hyprlock"; }
 
     Ctrl+Super+P { spawn-sh "playerctl --player=spotify pause"; }
     Ctrl+Mod+B { spawn-sh "playerctl --player=spotify previous"; }
@@ -183,6 +183,8 @@ binds {
 
     Shift+Print { spawn-sh "wf-recorder -g \"$(slurp)\" -f ~/Videos/recording-$(date +'%Y-%m-%d_%H-%M-%S').mp4"; }
     Ctrl+Print { spawn "killall" "-s" "SIGINT" "wf-recorder"; }
+
+    Mod+E { spawn "Thunar"; }
 }
 layer-rule {
 	match namespace="^swaybg$"
@@ -214,19 +216,12 @@ layer-rule {
 layer-rule {
     match namespace="^waybar$"
     geometry-corner-radius 20
-    shadow {
-	on
-	softness 25
-	spread 2
-	offset x=0 y=4
-	color "#12161499"
-    }
 }
 blur {
 	passes 1
 	offset 3
 }
 spawn-at-startup "waybar"
-spawn-at-startup "sh" "-c" "swaybg -m fill -i $HOME/.config/niri/mountain.jpg"
+spawn-at-startup "sh" "-c" "swaybg -m fill -i \"$HOME/.config/niri/mountain.jpg\""
 include optional=true "local.kdl"
 spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri"
